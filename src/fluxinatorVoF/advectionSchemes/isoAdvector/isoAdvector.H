@@ -130,6 +130,11 @@ class isoAdvector
         //- Time spent performing interface advection
         scalar advectionTime_;
 
+        //- Leave out the reconstruction at the end of advect() (default
+        //  false). For a caller that changes alpha after advect() and then
+        //  calls surf().reconstruct(true) itself before the next advect()
+        bool skipAdvectReconstruct_;
+
         // Switches and tolerances. Tolerances need to go into toleranceSwitches
 
             //- Number of alpha bounding steps
@@ -390,6 +395,14 @@ public:
             const surfaceScalarField& alphaPhi() const noexcept
             {
                 return alphaPhi_;
+            }
+
+            //- Leave out the reconstruction at the end of advect(). The
+            //  caller must then call surf().reconstruct(true) after every
+            //  advect(), before the next one and before surf() is read
+            void skipAdvectReconstruct(const bool skip) noexcept
+            {
+                skipAdvectReconstruct_ = skip;
             }
 
             //- time spend in the advection step

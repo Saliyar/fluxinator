@@ -496,7 +496,10 @@ void Foam::fluxinatorVoF::isoAdvector::advect(const SpType& Sp, const SuType& Su
 
     // Reconstruct interface from updated alpha so that surf_ is consistent
     // with the new alpha field when we leave advect().
-    surf_->reconstruct();
+    if (!skipAdvectReconstruct_)
+    {
+        surf_->reconstruct();
+    }
 
     // Write surface cell set and bound cell set if required by user
     writeSurfaceCells();

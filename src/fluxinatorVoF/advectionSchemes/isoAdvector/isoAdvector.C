@@ -95,6 +95,7 @@ Foam::fluxinatorVoF::isoAdvector::isoAdvector
         dimensionedScalar(dimVol/dimTime, Zero)
     ),
     advectionTime_(0),
+    skipAdvectReconstruct_(false),
 
     // Tolerances and solution controls
     nAlphaBounds_(dict_.getOrDefault<label>("nAlphaBounds", 3)),
